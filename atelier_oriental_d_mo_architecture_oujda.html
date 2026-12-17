@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER ORIENTAL | Architecture Contemporaine — Oujda, Maroc</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Cairo (AR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F8F7F4',
+                        charcoal: '#1A1A1A',
+                        obsidian: '#161616',
+                        brass: '#B8925A',
+                        'brass-light': '#CEAD7A',
+                        stone: '#E8E5DE'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Cairo"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles éditoriaux et transitions */
+        body {
+            background-color: #F8F7F4;
+            color: #1A1A1A;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Application automatique de la police Cairo en mode RTL (Arabe) */
+        html[dir="rtl"] body,
+        html[dir="rtl"] h1,
+        html[dir="rtl"] h2,
+        html[dir="rtl"] h3,
+        html[dir="rtl"] h4,
+        html[dir="rtl"] .font-serif,
+        html[dir="rtl"] .font-sans {
+            font-family: 'Cairo', sans-serif !important;
+            letter-spacing: 0 !important;
+        }
+
+        /* Animations fluides au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Effet de soulignement discret pour les onglets et liens */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #B8925A;
+            transition: width 0.35s ease;
+        }
+        html[dir="rtl"] .nav-link::after {
+            left: auto;
+            right: 0;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Zoom subtil sur les images du portfolio */
+        .project-card img {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* État actif des boutons de sélection du simulateur */
+        .selector-btn.selected {
+            background-color: #161616;
+            color: #F8F7F4;
+            border-color: #161616;
+        }
+        .selector-btn.selected .check-dot {
+            background-color: #B8925A;
+            border-color: #B8925A;
+        }
+
+        /* Scrollbar minimaliste */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F7F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B8925A;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-brass selection:text-white">
+
+    <!-- ================= NAVIGATION ================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 text-white">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 md:h-24 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col leading-none group">
+                <span class="font-serif text-xl md:text-2xl tracking-[0.18em] font-medium" data-i18n="brand_name">ATELIER ORIENTAL</span>
+                <span class="text-[9px] md:text-[10px] tracking-[0.32em] uppercase text-brass mt-1" data-i18n="brand_sub">Architecture & Design</span>
+            </a>
+
+            <!-- Liens Desktop -->
+            <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-medium">
+                <a href="#portfolio" class="nav-link hover:text-brass transition-colors" data-i18n="nav_projects">Réalisations</a>
+                <a href="#approche" class="nav-link hover:text-brass transition-colors" data-i18n="nav_approach">Approche</a>
+                <a href="#simulateur" class="nav-link hover:text-brass transition-colors" data-i18n="nav_contact">Votre Projet</a>
+            </nav>
+
+            <!-- Actions Droite : Switch Langue + Menu Mobile -->
+            <div class="flex items-center gap-4">
+                <button id="langToggle" onclick="toggleLanguage()" class="flex items-center gap-2 border border-white/30 hover:border-brass px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] transition-all duration-300 bg-black/20 backdrop-blur-sm">
+                    <span id="langFR" class="font-semibold text-brass">FR</span>
+                    <span class="opacity-40">|</span>
+                    <span id="langAR" class="opacity-70 font-arabic">العربية</span>
+                </button>
+
+                <button id="mobileMenuBtn" class="md:hidden p-2 focus:outline-none" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile déroulant -->
+        <div id="mobileMenu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-md text-cream border-t border-white/10">
+            <div class="flex flex-col px-6 py-8 gap-6 text-sm uppercase tracking-[0.2em]">
+                <a href="#portfolio" class="mobile-link hover:text-brass transition-colors" data-i18n="nav_projects">Réalisations</a>
+                <a href="#approche" class="mobile-link hover:text-brass transition-colors" data-i18n="nav_approach">Approche</a>
+                <a href="#simulateur" class="mobile-link hover:text-brass transition-colors" data-i18n="nav_contact">Votre Projet</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO PLEIN ÉCRAN ================= -->
+    <section class="relative min-h-screen flex items-end md:items-center pb-20 md:pb-0 overflow-hidden bg-obsidian">
+        <!-- Image d'arrière-plan -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" 
+                alt="Villa contemporaine Atelier Oriental"
+                class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]"
+                style="animation: slowZoom 22s ease-in-out infinite alternate;"
+                onerror="this.src='https://placehold.co/1920x1080/161616/B8925A?text=ATELIER+ORIENTAL'"
+            >
+            <!-- Dégradé éditorial pour lisibilité -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/45 to-obsidian/30"></div>
+        </div>
+
+        <style>
+            @keyframes slowZoom {
+                from { transform: scale(1.0); }
+                to { transform: scale(1.08); }
+            }
+        </style>
+
+        <!-- Contenu Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-28">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="w-10 h-[1px] bg-brass"></span>
+                    <span class="text-brass text-xs uppercase tracking-[0.28em] font-medium" data-i18n="hero_eyebrow">Oujda & Oriental — Maroc</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-normal leading-[1.08] tracking-tight mb-6" data-i18n="hero_title">
+                    Architecture contemporaine &amp; conception sur mesure.
+                </h1>
+
+                <p class="text-white/80 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl mb-10" data-i18n="hero_subtitle">
+                    Nous dessinons des villas, résidences et espaces commerciaux intemporels, pensés pour la lumière de l'Oriental et les exigences du bâti moderne.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
+                    <a href="#portfolio" class="inline-flex items-center justify-center gap-3 bg-brass hover:bg-brass-light text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300">
+                        <span data-i18n="hero_cta_primary">Voir nos réalisations</span>
+                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <a href="#simulateur" class="inline-flex items-center justify-center border border-white/40 hover:border-white hover:bg-white hover:text-obsidian text-white px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300">
+                        <span data-i18n="hero_cta_secondary">Discuter de votre projet</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicateur de scroll discret -->
+        <div class="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-white/60">
+            <span class="text-[9px] uppercase tracking-[0.3em]" data-i18n="scroll_hint">Défiler</span>
+            <div class="w-[1px] h-10 bg-gradient-to-b from-brass to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ================= CHIFFRES CLÉS ================= -->
+    <section class="bg-cream border-b border-stone">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 text-center divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-stone">
+                <div class="reveal pt-4 sm:pt-0">
+                    <div class="font-serif text-4xl md:text-5xl text-charcoal font-medium">+45</div>
+                    <div class="text-xs uppercase tracking-[0.22em] text-brass mt-2" data-i18n="stat_1">Projets livrés</div>
+                </div>
+                <div class="reveal pt-8 sm:pt-0" style="transition-delay: 100ms;">
+                    <div class="font-serif text-4xl md:text-5xl text-charcoal font-medium">12</div>
+                    <div class="text-xs uppercase tracking-[0.22em] text-brass mt-2" data-i18n="stat_2">Années d'expérience</div>
+                </div>
+                <div class="reveal pt-8 sm:pt-0" style="transition-delay: 200ms;">
+                    <div class="font-serif text-4xl md:text-5xl text-charcoal font-medium">100%</div>
+                    <div class="text-xs uppercase tracking-[0.22em] text-brass mt-2" data-i18n="stat_3">Suivi de chantier</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PORTFOLIO FILTRABLE ================= -->
+    <section id="portfolio" class="py-24 md:py-32 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- En-tête de section -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+                <div class="max-w-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-[1px] bg-brass"></span>
+                        <span class="text-brass text-xs uppercase tracking-[0.25em] font-medium" data-i18n="port_eyebrow">Portfolio Sélectionné</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-charcoal font-normal leading-tight" data-i18n="port_title">
+                        Réalisations &amp; Signatures Architecturales
+                    </h2>
+                </div>
+
+                <!-- Onglets de filtres -->
+                <div class="flex flex-wrap gap-6 md:gap-8 border-b border-stone pb-3 text-xs uppercase tracking-[0.18em]" id="filterTabs">
+                    <button class="filter-btn nav-link active text-charcoal font-semibold transition-colors" data-filter="all" data-i18n="filter_all">Tous</button>
+                    <button class="filter-btn nav-link text-charcoal/50 hover:text-charcoal transition-colors" data-filter="villa" data-i18n="filter_villas">Villas</button>
+                    <button class="filter-btn nav-link text-charcoal/50 hover:text-charcoal transition-colors" data-filter="immeuble" data-i18n="filter_buildings">Immeubles</button>
+                    <button class="filter-btn nav-link text-charcoal/50 hover:text-charcoal transition-colors" data-filter="interieur" data-i18n="filter_interior">Intérieur &amp; Commerce</button>
+                </div>
+            </div>
+
+            <!-- Grille de projets injectée en JS -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                <!-- Généré dynamiquement par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= APPROCHE EN 4 ÉTAPES ================= -->
+    <section id="approche" class="py-24 md:py-32 bg-obsidian text-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="max-w-2xl mb-16 reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-8 h-[1px] bg-brass"></span>
+                    <span class="text-brass text-xs uppercase tracking-[0.25em] font-medium" data-i18n="app_eyebrow">Méthodologie</span>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-white font-normal leading-tight mb-5" data-i18n="app_title">
+                    Une maîtrise complète, de l'esquisse à la remise des clés.
+                </h2>
+                <p class="text-cream/65 font-light text-sm md:text-base leading-relaxed" data-i18n="app_desc">
+                    Nous accompagnons nos clients à chaque phase administrative et technique afin de garantir une exécution fidèle au budget et au calendrier.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Étape 01 -->
+                <div class="reveal border-t border-white/15 pt-8 group hover:border-brass transition-colors duration-500">
+                    <div class="font-serif text-3xl text-brass mb-6">01</div>
+                    <h3 class="font-serif text-2xl text-white mb-3" data-i18n="step1_title">Étude &amp; Faisabilité</h3>
+                    <p class="text-cream/60 text-sm font-light leading-relaxed" data-i18n="step1_desc">
+                        Analyse topographique, relevé du terrain, étude réglementaire locale et définition précise du programme et de l'enveloppe budgétaire.
+                    </p>
+                </div>
+
+                <!-- Étape 02 -->
+                <div class="reveal border-t border-white/15 pt-8 group hover:border-brass transition-colors duration-500" style="transition-delay: 100ms;">
+                    <div class="font-serif text-3xl text-brass mb-6">02</div>
+                    <h3 class="font-serif text-2xl text-white mb-3" data-i18n="step2_title">Esquisse &amp; Modélisation 3D</h3>
+                    <p class="text-cream/60 text-sm font-light leading-relaxed" data-i18n="step2_desc">
+                        Conception architecturale, distribution des volumes, rendus 3D photoréalistes et choix des matériaux nobles.
+                    </p>
+                </div>
+
+                <!-- Étape 03 -->
+                <div class="reveal border-t border-white/15 pt-8 group hover:border-brass transition-colors duration-500" style="transition-delay: 200ms;">
+                    <div class="font-serif text-3xl text-brass mb-6">03</div>
+                    <h3 class="font-serif text-2xl text-white mb-3" data-i18n="step3_title">Autorisations (Rokhas)</h3>
+                    <p class="text-cream/60 text-sm font-light leading-relaxed" data-i18n="step3_desc">
+                        Constitution et suivi complet des dossiers d'autorisation de construire auprès de la plateforme Rokhas, de l'Agence Urbaine et des services concernés.
+                    </p>
+                </div>
+
+                <!-- Étape 04 -->
+                <div class="reveal border-t border-white/15 pt-8 group hover:border-brass transition-colors duration-500" style="transition-delay: 300ms;">
+                    <div class="font-serif text-3xl text-brass mb-6">04</div>
+                    <h3 class="font-serif text-2xl text-white mb-3" data-i18n="step4_title">Suivi &amp; Pilotage</h3>
+                    <p class="text-cream/60 text-sm font-light leading-relaxed" data-i18n="step4_desc">
+                        Coordination des entreprises, visites de chantier régulières, contrôle qualité des finitions et obtention du permis d'habiter.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SIMULATEUR / PRÉ-QUALIFICATION WHATSAPP ================= -->
+    <section id="simulateur" class="py-24 md:py-32 bg-cream">
+        <div class="max-w-5xl mx-auto px-6 md:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <span class="w-8 h-[1px] bg-brass"></span>
+                    <span class="text-brass text-xs uppercase tracking-[0.25em] font-medium" data-i18n="sim_eyebrow">Étude Préliminaire</span>
+                    <span class="w-8 h-[1px] bg-brass"></span>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-charcoal font-normal leading-tight mb-4" data-i18n="sim_title">
+                    Parlez-nous de votre projet
+                </h2>
+                <p class="text-charcoal/65 text-sm md:text-base font-light" data-i18n="sim_subtitle">
+                    Sélectionnez vos critères ci-dessous afin d'initier un échange qualifié directement avec l'architecte sur WhatsApp.
+                </p>
+            </div>
+
+            <!-- Formulaire encadré épuré -->
+            <form id="whatsappForm" class="reveal bg-white border border-stone p-7 sm:p-10 md:p-14 shadow-[0_20px_60px_rgba(22,22,22,0.04)] space-y-10">
+                
+                <!-- Question 1 : Type de projet -->
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.2em] text-brass font-medium mb-4" data-i18n="q_type">01. Type de projet</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" data-group="projectType">
+                        <button type="button" class="selector-btn selected border border-stone px-5 py-4 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="Villa contemporaine" data-value-ar="فيلا عصرية">
+                            <span data-i18n="type_villa">Villa contemporaine</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                        <button type="button" class="selector-btn border border-stone px-5 py-4 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="Immeuble résidentiel" data-value-ar="عمارة سكنية">
+                            <span data-i18n="type_building">Immeuble résidentiel</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                        <button type="button" class="selector-btn border border-stone px-5 py-4 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="Aménagement / Commerce" data-value-ar="تهيئة داخلية / محل تجاري">
+                            <span data-i18n="type_commercial">Aménagement / Commerce</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 2 & 3 côte à côte -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Terrain acquis -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.2em] text-brass font-medium mb-4" data-i18n="q_land">02. Terrain déjà acquis ?</label>
+                        <div class="grid grid-cols-2 gap-3.5" data-group="hasLand">
+                            <button type="button" class="selector-btn selected border border-stone px-5 py-3.5 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="Oui, acquis" data-value-ar="نعم، متوفر">
+                                <span data-i18n="land_yes">Oui</span>
+                                <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                            </button>
+                            <button type="button" class="selector-btn border border-stone px-5 py-3.5 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="Non, en recherche" data-value-ar="لا، قيد البحث">
+                                <span data-i18n="land_no">Non</span>
+                                <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Surface approximative -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.2em] text-brass font-medium mb-4" data-i18n="q_surface">03. Surface estimée</label>
+                        <div class="grid grid-cols-3 gap-2.5" data-group="surface">
+                            <button type="button" class="selector-btn border border-stone px-3 py-3.5 text-xs sm:text-sm text-center transition-all hover:border-charcoal" data-value-fr="< 200 m²" data-value-ar="أقل من 200 م²">&lt; 200 m²</button>
+                            <button type="button" class="selector-btn selected border border-stone px-3 py-3.5 text-xs sm:text-sm text-center transition-all hover:border-charcoal" data-value-fr="200 - 500 m²" data-value-ar="200 - 500 م²">200–500 m²</button>
+                            <button type="button" class="selector-btn border border-stone px-3 py-3.5 text-xs sm:text-sm text-center transition-all hover:border-charcoal" data-value-fr="> 500 m²" data-value-ar="أكثر من 500 م²">&gt; 500 m²</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 : Budget indicatif -->
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.2em] text-brass font-medium mb-4" data-i18n="q_budget">04. Budget indicatif (travaux)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" data-group="budget">
+                        <button type="button" class="selector-btn border border-stone px-5 py-3.5 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="< 1.5M DH" data-value-ar="أقل من 1.5 مليون درهم">
+                            <span data-i18n="budget_1">&lt; 1.5M DH</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                        <button type="button" class="selector-btn selected border border-stone px-5 py-3.5 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="1.5M - 3M DH" data-value-ar="1.5 إلى 3 مليون درهم">
+                            <span data-i18n="budget_2">1.5M – 3M DH</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                        <button type="button" class="selector-btn border border-stone px-5 py-3.5 text-sm text-start flex items-center justify-between transition-all hover:border-charcoal" data-value-fr="> 3M DH" data-value-ar="أكثر من 3 مليون درهم">
+                            <span data-i18n="budget_3">&gt; 3M DH</span>
+                            <span class="check-dot w-2.5 h-2.5 rounded-full border border-stone transition-colors"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coordonnées : Nom & Ville -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div>
+                        <label for="clientName" class="block text-xs uppercase tracking-[0.18em] text-charcoal/70 mb-2" data-i18n="label_name">Nom complet *</label>
+                        <input type="text" id="clientName" required placeholder="Ex: Karim Benali" class="w-full border-b border-stone focus:border-brass bg-transparent py-3 text-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label for="clientCity" class="block text-xs uppercase tracking-[0.18em] text-charcoal/70 mb-2" data-i18n="label_city">Ville / Quartier *</label>
+                        <input type="text" id="clientCity" required placeholder="Ex: Oujda, Al Qods" class="w-full border-b border-stone focus:border-brass bg-transparent py-3 text-sm outline-none transition-colors">
+                    </div>
+                </div>
+
+                <!-- Message d'erreur inline si champs vides -->
+                <p id="formError" class="hidden text-xs text-red-700 font-medium" data-i18n="form_error">Veuillez renseigner votre nom et votre ville avant d'envoyer.</p>
+
+                <!-- Bouton d'envoi WhatsApp -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-obsidian hover:bg-brass text-white py-5 px-8 text-xs uppercase tracking-[0.22em] font-medium flex items-center justify-center gap-3 transition-all duration-300">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.92 11.92 0 005.85 1.5h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zM12.06 21.86h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 01-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                        </svg>
+                        <span data-i18n="btn_whatsapp">Envoyer ma demande sur WhatsApp</span>
+                    </button>
+                    <p class="text-center text-[11px] text-charcoal/50 mt-4" data-i18n="sim_note">Réponse confidentielle sous 24h ouvrées.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER MINIMALISTE ================= -->
+    <footer class="bg-obsidian text-cream border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-14 border-b border-white/10">
+                <div>
+                    <div class="font-serif text-2xl tracking-[0.18em] text-white" data-i18n="brand_name">ATELIER ORIENTAL</div>
+                    <div class="text-[10px] tracking-[0.3em] uppercase text-brass mt-1 mb-5" data-i18n="brand_sub">Architecture & Design</div>
+                    <p class="text-cream/60 text-sm font-light leading-relaxed max-w-xs" data-i18n="footer_desc">
+                        Cabinet d'architecture contemporaine dédié aux projets résidentiels, collectifs et commerciaux au Maroc.
+                    </p>
+                </div>
+
+                <div class="space-y-3 text-sm font-light text-cream/75">
+                    <div class="text-xs uppercase tracking-[0.22em] text-brass mb-4" data-i18n="footer_studio">Le Cabinet</div>
+                    <p data-i18n="footer_address">42 Boulevard Mohammed V, 3ème étage — Oujda, Maroc</p>
+                    <p><a href="tel:+212536000000" class="hover:text-brass transition-colors" dir="ltr">+212 5 36 00 00 00</a></p>
+                    <p><a href="mailto:contact@atelier-oriental.ma" class="hover:text-brass transition-colors">contact@atelier-oriental.ma</a></p>
+                </div>
+
+                <div class="space-y-3 text-sm font-light text-cream/75">
+                    <div class="text-xs uppercase tracking-[0.22em] text-brass mb-4" data-i18n="footer_hours_title">Horaires</div>
+                    <p data-i18n="footer_hours_1">Lundi – Vendredi : 09h00 – 18h00</p>
+                    <p data-i18n="footer_hours_2">Samedi : Sur rendez-vous</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-cream/45 tracking-wide">
+                <p>© 2026 ATELIER ORIENTAL. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+                <p class="text-brass/80" data-i18n="footer_demo">Démo interactive réalisée pour présentation client</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALE DÉTAILS PROJET ================= -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/85 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="relative bg-cream text-charcoal max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-2">
+            <!-- Bouton fermer -->
+            <button id="closeModalBtn" class="absolute top-4 end-4 z-10 w-10 h-10 bg-obsidian/80 hover:bg-brass text-white flex items-center justify-center transition-colors" aria-label="Fermer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Grande photo -->
+            <div class="h-64 md:h-full min-h-[300px] bg-stone overflow-hidden">
+                <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Détails du projet -->
+            <div class="p-8 md:p-10 flex flex-col justify-between">
+                <div>
+                    <span id="modalCategory" class="text-brass text-[11px] uppercase tracking-[0.25em] font-medium"></span>
+                    <h3 id="modalTitle" class="font-serif text-3xl md:text-4xl text-charcoal mt-2 mb-4"></h3>
+                    <p id="modalDesc" class="text-charcoal/70 text-sm font-light leading-relaxed mb-8"></p>
+
+                    <div class="grid grid-cols-2 gap-y-5 gap-x-4 border-t border-stone pt-6 text-sm">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-charcoal/50 mb-1" data-i18n="modal_surface">Surface</div>
+                            <div id="modalSurface" class="font-medium"></div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-charcoal/50 mb-1" data-i18n="modal_location">Localisation</div>
+                            <div id="modalLocation" class="font-medium"></div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-charcoal/50 mb-1" data-i18n="modal_year">Année</div>
+                            <div id="modalYear" class="font-medium"></div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-charcoal/50 mb-1" data-i18n="modal_mission">Mission</div>
+                            <div id="modalMission" class="font-medium"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-stone">
+                    <a href="#simulateur" onclick="closeProjectModal()" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-obsidian hover:text-brass font-semibold transition-colors">
+                        <span data-i18n="modal_cta">Discuter d'un projet similaire</span>
+                        <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // --- État de la langue ---
+        let currentLang = 'fr';
+        let currentFilter = 'all';
+
+        // --- Dictionnaire de traductions complet FR / AR ---
+        const i18n = {
+            fr: {
+                brand_name: "ATELIER ORIENTAL",
+                brand_sub: "Architecture & Design",
+                nav_projects: "Réalisations",
+                nav_approach: "Approche",
+                nav_contact: "Votre Projet",
+                hero_eyebrow: "Oujda & Oriental — Maroc",
+                hero_title: "Architecture contemporaine & conception sur mesure.",
+                hero_subtitle: "Nous dessinons des villas, résidences et espaces commerciaux intemporels, pensés pour la lumière de l'Oriental et les exigences du bâti moderne.",
+                hero_cta_primary: "Voir nos réalisations",
+                hero_cta_secondary: "Discuter de votre projet",
+                scroll_hint: "Défiler",
+                stat_1: "Projets livrés",
+                stat_2: "Années d'expérience",
+                stat_3: "Suivi de chantier",
+                port_eyebrow: "Portfolio Sélectionné",
+                port_title: "Réalisations & Signatures Architecturales",
+                filter_all: "Tous",
+                filter_villas: "Villas",
+                filter_buildings: "Immeubles",
+                filter_interior: "Intérieur & Commerce",
+                app_eyebrow: "Méthodologie",
+                app_title: "Une maîtrise complète, de l'esquisse à la remise des clés.",
+                app_desc: "Nous accompagnons nos clients à chaque phase administrative et technique afin de garantir une exécution fidèle au budget et au calendrier.",
+                step1_title: "Étude & Faisabilité",
+                step1_desc: "Analyse topographique, relevé du terrain, étude réglementaire locale et définition précise du programme et de l'enveloppe budgétaire.",
+                step2_title: "Esquisse & Modélisation 3D",
+                step2_desc: "Conception architecturale, distribution des volumes, rendus 3D photoréalistes et choix des matériaux nobles.",
+                step3_title: "Autorisations (Rokhas)",
+                step3_desc: "Constitution et suivi complet des dossiers d'autorisation de construire auprès de la plateforme Rokhas, de l'Agence Urbaine et des services concernés.",
+                step4_title: "Suivi & Pilotage",
+                step4_desc: "Coordination des entreprises, visites de chantier régulières, contrôle qualité des finitions et obtention du permis d'habiter.",
+                sim_eyebrow: "Étude Préliminaire",
+                sim_title: "Parlez-nous de votre projet",
+                sim_subtitle: "Sélectionnez vos critères ci-dessous afin d'initier un échange qualifié directement avec l'architecte sur WhatsApp.",
+                q_type: "01. Type de projet",
+                type_villa: "Villa contemporaine",
+                type_building: "Immeuble résidentiel",
+                type_commercial: "Aménagement / Commerce",
+                q_land: "02. Terrain déjà acquis ?",
+                land_yes: "Oui",
+                land_no: "Non",
+                q_surface: "03. Surface estimée",
+                q_budget: "04. Budget indicatif (travaux)",
+                budget_1: "< 1.5M DH",
+                budget_2: "1.5M – 3M DH",
+                budget_3: "> 3M DH",
+                label_name: "Nom complet *",
+                label_city: "Ville / Quartier *",
+                form_error: "Veuillez renseigner votre nom et votre ville avant d'envoyer.",
+                btn_whatsapp: "Envoyer ma demande sur WhatsApp",
+                sim_note: "Réponse confidentielle sous 24h ouvrées.",
+                footer_desc: "Cabinet d'architecture contemporaine dédié aux projets résidentiels, collectifs et commerciaux au Maroc.",
+                footer_studio: "Le Cabinet",
+                footer_address: "42 Boulevard Mohammed V, 3ème étage — Oujda, Maroc",
+                footer_hours_title: "Horaires",
+                footer_hours_1: "Lundi – Vendredi : 09h00 – 18h00",
+                footer_hours_2: "Samedi : Sur rendez-vous",
+                footer_rights: "Tous droits réservés.",
+                footer_demo: "Démo interactive réalisée pour présentation client",
+                modal_surface: "Surface",
+                modal_location: "Localisation",
+                modal_year: "Année",
+                modal_mission: "Mission",
+                modal_cta: "Discuter d'un projet similaire"
+            },
+            ar: {
+                brand_name: "أتلـيـي أورونـتـال",
+                brand_sub: "الهندسة المعمارية والتصميم",
+                nav_projects: "المشاريع",
+                nav_approach: "المنهجية",
+                nav_contact: "مشروعك",
+                hero_eyebrow: "وجدة والجهة الشرقية — المغرب",
+                hero_title: "هندسة معمارية عصرية وتصميم حسب الطلب.",
+                hero_subtitle: "نصمم فيلات وإقامات وفضاءات تجارية خالدة، تجمع بين جمال الضوء الطبيعي ومعايير البناء المعاصر.",
+                hero_cta_primary: "استكشف مشاريعنا",
+                hero_cta_secondary: "ناقش مشروعك معنا",
+                scroll_hint: "تصفح",
+                stat_1: "مشروع منجز",
+                stat_2: "سنة من الخبرة",
+                stat_3: "تتبع الأوراش",
+                port_eyebrow: "أعمال مختارة",
+                port_title: "إنجازات وبصمات معمارية",
+                filter_all: "الكل",
+                filter_villas: "فيلات",
+                filter_buildings: "عمارات",
+                filter_interior: "تصميم داخلي وتجاري",
+                app_eyebrow: "منهجية العمل",
+                app_title: "مواكبة شاملة، من الفكرة الأولى إلى تسليم المفاتيح.",
+                app_desc: "نرافق عملاءنا في كل المراحل التقنية والإدارية لضمان تنفيذ المشروع بدقة واحترام الميزانية والآجال.",
+                step1_title: "الدراسة والجدوى",
+                step1_desc: "التحليل الطبوغرافي، دراسة القوانين المحلية وتحديد البرنامج المعماري والميزانية التقديرية بدقة.",
+                step2_title: "التصميم والنمذجة 3D",
+                step2_desc: "إعداد التصاميم المعمارية، توزيع المساحات، صور ثلاثية الأبعاد واقعية واختيار المواد الراقية.",
+                step3_title: "التراخيص (منصة رخص)",
+                step3_desc: "إعداد وتتبع ملفات رخص البناء بشكل كامل عبر منصة رخص (Rokhas) والوكالة الحضرية والمصالح المعنية.",
+                step4_title: "تتبع وإدارة الورش",
+                step4_desc: "تنسيق المقاولات، زيارات ميدانية منتظمة، مراقبة جودة التشطيبات والحصول على رخصة السكن.",
+                sim_eyebrow: "دراسة أولية",
+                sim_title: "حدثنا عن مشروعك",
+                sim_subtitle: "اختر معايير مشروعك أسفله لبدء تواصل مباشر واحترافي مع المهندس المعماري عبر واتساب.",
+                q_type: "01. نوع المشروع",
+                type_villa: "فيلا عصرية",
+                type_building: "عمارة سكنية",
+                type_commercial: "تهيئة داخلية / محل تجاري",
+                q_land: "02. هل القطعة الأرضية متوفرة؟",
+                land_yes: "نعم",
+                land_no: "لا",
+                q_surface: "03. المساحة التقريبية",
+                q_budget: "04. الميزانية التقديرية (الأشغال)",
+                budget_1: "أقل من 1.5 مليون درهم",
+                budget_2: "1.5 إلى 3 مليون درهم",
+                budget_3: "أكثر من 3 مليون درهم",
+                label_name: "الاسم الكامل *",
+                label_city: "المدينة / الحي *",
+                form_error: "المرجو إدخال الاسم الكامل والمدينة قبل الإرسال.",
+                btn_whatsapp: "إرسال الطلب عبر واتساب",
+                sim_note: "رد سري ومهني في غضون 24 ساعة عمل.",
+                footer_desc: "مكتب للهندسة المعمارية العصرية متخصص في المشاريع السكنية والتجارية بالمغرب.",
+                footer_studio: "المكتب",
+                footer_address: "42 شارع محمد الخامس، الطابق الثالث — وجدة، المغرب",
+                footer_hours_title: "أوقات العمل",
+                footer_hours_1: "الإثنين – الجمعة : 09:00 – 18:00",
+                footer_hours_2: "السبت : بناءً على موعد مسبق",
+                footer_rights: "جميع الحقوق محفوظة.",
+                footer_demo: "نسخة تجريبية تفاعلية لعرضها على العملاء",
+                modal_surface: "المساحة",
+                modal_location: "الموقع",
+                modal_year: "السنة",
+                modal_mission: "المهمة",
+                modal_cta: "ناقش مشروعاً مماثلاً"
+            }
+        };
+
+        // --- Données du portfolio (Images Unsplash vérifiées) ---
+        const projects = [
+            {
+                id: 1,
+                category: 'villa',
+                image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=85',
+                year: '2025',
+                surface: '480 m²',
+                fr: {
+                    title: 'Villa Al Qods',
+                    categoryLabel: 'Villa contemporaine',
+                    location: 'Quartier Al Qods, Oujda',
+                    mission: 'Mission complète (Conception + Suivi)',
+                    desc: 'Une écriture architecturale minimaliste jouant sur les porte-à-faux en béton blanc, les larges baies vitrées et une piscine miroir orientée plein sud.'
+                },
+                ar: {
+                    title: 'فيلا القدس',
+                    categoryLabel: 'فيلا عصرية',
+                    location: 'حي القدس، وجدة',
+                    mission: 'مهمة كاملة (تصميم وتتبع)',
+                    desc: 'هندسة معمارية بسيطة وراقية تعتمد على الكتل البيضاء البارزة والنوافذ الزجاجية الواسعة مع مسبح مواجه للجنوب.'
+                }
+            },
+            {
+                id: 2,
+                category: 'villa',
+                image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+                year: '2024',
+                surface: '620 m²',
+                fr: {
+                    title: 'Villa Horizon Saïdia',
+                    categoryLabel: 'Villa contemporaine',
+                    location: 'Route de Saïdia, Oujda',
+                    mission: 'Conception & Décoration intérieure',
+                    desc: 'Résidence estivale ouverte sur un jardin méditerranéen. Travail subtil du travertin local, du bois de cèdre et de la lumière zénithale.'
+                },
+                ar: {
+                    title: 'فيلا أفق السعيدية',
+                    categoryLabel: 'فيلا عصرية',
+                    location: 'طريق السعيدية، وجدة',
+                    mission: 'تصميم معماري وتهيئة داخلية',
+                    desc: 'إقامة صيفية مفتوحة على حديقة متوسطية، بتوظيف متقن لحجر الترافرتين المحلي وخشب الأرز والإضاءة الطبيعية.'
+                }
+            },
+            {
+                id: 3,
+                category: 'immeuble',
+                image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85',
+                year: '2025',
+                surface: '2 400 m²',
+                fr: {
+                    title: 'Résidence Les Oliviers',
+                    categoryLabel: 'Immeuble résidentiel',
+                    location: 'Centre-Ville, Oujda',
+                    mission: 'Mission complète & Rokhas',
+                    desc: 'Immeuble R+5 haut standing intégrant des façades ventilées, des loggias végétalisées et un hall d’entrée double hauteur.'
+                },
+                ar: {
+                    title: 'إقامة الزيتون',
+                    categoryLabel: 'عمارة سكنية',
+                    location: 'وسط المدينة، وجدة',
+                    mission: 'مهمة كاملة ورخصة البناء',
+                    desc: 'عمارة سكنية فاخرة من 5 طوابق تتميز بواجهات عصرية وشرفات مشجرة وبهو استقبال مزدوج الارتفاع.'
+                }
+            },
+            {
+                id: 4,
+                category: 'interieur',
+                image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+                year: '2024',
+                surface: '310 m²',
+                fr: {
+                    title: 'Penthouse Lazaret',
+                    categoryLabel: 'Intérieur & Commerce',
+                    location: 'Lazaret, Oujda',
+                    mission: 'Architecture d’intérieur',
+                    desc: 'Réaménagement complet d’un espace de vie épuré mêlant lignes architecturales sobres, marbre clair et menuiserie sur mesure.'
+                },
+                ar: {
+                    title: 'بنتهاوس لازاري',
+                    categoryLabel: 'تصميم داخلي وتجاري',
+                    location: 'حي لازاري، وجدة',
+                    mission: 'هندسة داخلية',
+                    desc: 'إعادة تهيئة شاملة لفضاء معيشة راقٍ يجمع بين الخطوط الهادئة والرخام الفاتح والنجارة المصممة حسب الطلب.'
+                }
+            },
+            {
+                id: 5,
+                category: 'interieur',
+                image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
+                year: '2025',
+                surface: '420 m²',
+                fr: {
+                    title: 'Siège Corporate Anfa',
+                    categoryLabel: 'Intérieur & Commerce',
+                    location: 'Casablanca',
+                    mission: 'Conception & Pilotage',
+                    desc: 'Espaces de bureaux contemporains favorisant la transparence acoustique, le confort thermique et une identité de marque affirmée.'
+                },
+                ar: {
+                    title: 'مقر شركة أنفا',
+                    categoryLabel: 'تصميم داخلي وتجاري',
+                    location: 'الدار البيضاء',
+                    mission: 'تصميم وإشراف على الأشغال',
+                    desc: 'مكاتب عصرية تركز على الشفافية والعزل الصوتي والراحة الحرارية لإبراز الهوية الراقية للمؤسسة.'
+                }
+            },
+            {
+                id: 6,
+                category: 'immeuble',
+                image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+                year: '2023',
+                surface: '3 100 m²',
+                fr: {
+                    title: 'Centre d’Affaires Oriental',
+                    categoryLabel: 'Immeuble résidentiel',
+                    location: 'Boulevard Mohammed V, Oujda',
+                    mission: 'Étude & Architecture',
+                    desc: 'Plateau de bureaux vitré à haute performance énergétique offrant une signature visuelle forte sur l’artère principale.'
+                },
+                ar: {
+                    title: 'مركز الأعمال الشرقي',
+                    categoryLabel: 'عمارة سكنية',
+                    location: 'شارع محمد الخامس، وجدة',
+                    mission: 'دراسة وتصميم معماري',
+                    desc: 'مبنى مكاتب بواجهات زجاجية عالية الكفاءة الطاقية يمنح حضوراً معمارياً مميزاً بالشارع الرئيسي.'
+                }
+            }
+        ];
+
+        // --- Rendu du portfolio ---
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const filtered = currentFilter === 'all' ? projects : projects.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filtered.map((project, index) => {
+                const data = project[currentLang];
+                return `
+                    <article onclick="openProjectModal(${project.id})" class="project-card group cursor-pointer reveal visible" style="transition-delay: ${index * 60}ms;">
+                        <div class="relative overflow-hidden bg-stone aspect-[4/3] mb-5">
+                            <img 
+                                src="${project.image}" 
+                                alt="${data.title}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/800x600/E8E5DE/1A1A1A?text=PROJET'"
+                            >
+                            <div class="absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/20 transition-colors duration-500"></div>
+                        </div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-[0.22em] text-brass mb-1.5">${data.categoryLabel}</div>
+                                <h3 class="font-serif text-2xl text-charcoal group-hover:text-brass transition-colors">${data.title}</h3>
+                                <p class="text-xs text-charcoal/55 mt-1">${data.location}</p>
+                            </div>
+                            <span class="text-xs font-serif text-charcoal/40 pt-1">${project.year}</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- Gestion des onglets de filtres ---
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'text-charcoal', 'font-semibold');
+                    b.classList.add('text-charcoal/50');
+                });
+                btn.classList.add('active', 'text-charcoal', 'font-semibold');
+                btn.classList.remove('text-charcoal/50');
+                currentFilter = btn.dataset.filter;
+                renderProjects();
+            });
+        });
+
+        // --- Modale de projet ---
+        function openProjectModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+            const data = project[currentLang];
+
+            document.getElementById('modalImg').src = project.image;
+            document.getElementById('modalCategory').textContent = data.categoryLabel;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalSurface').textContent = project.surface;
+            document.getElementById('modalLocation').textContent = data.location;
+            document.getElementById('modalYear').textContent = project.year;
+            document.getElementById('modalMission').textContent = data.mission;
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeProjectModal();
+        });
+
+        // --- Bascule bilingue FR / AR (RTL) ---
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            // Mise à jour visuelle du bouton FR | العربية
+            const langFR = document.getElementById('langFR');
+            const langAR = document.getElementById('langAR');
+            if (currentLang === 'fr') {
+                langFR.className = 'font-semibold text-brass';
+                langAR.className = 'opacity-70 font-arabic';
+            } else {
+                langFR.className = 'opacity-70';
+                langAR.className = 'font-semibold text-brass font-arabic';
+            }
+
+            // Traduction de tous les éléments data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            // Placeholders du formulaire
+            document.getElementById('clientName').placeholder = currentLang === 'fr' ? 'Ex: Karim Benali' : 'مثال: كريم بنعلي';
+            document.getElementById('clientCity').placeholder = currentLang === 'fr' ? 'Ex: Oujda, Al Qods' : 'مثال: وجدة، حي القدس';
+
+            // Rafraîchir le portfolio dans la langue active
+            renderProjects();
+        }
+
+        // --- Simulateur : sélection des boutons ---
+        document.querySelectorAll('[data-group]').forEach(group => {
+            group.querySelectorAll('.selector-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    group.querySelectorAll('.selector-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+            });
+        });
+
+        // --- Envoi dynamique vers WhatsApp ---
+        document.getElementById('whatsappForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const city = document.getElementById('clientCity').value.trim();
+            const errorEl = document.getElementById('formError');
+
+            if (!name || !city) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            const getSelected = (groupName) => {
+                const btn = document.querySelector(`[data-group="${groupName}"] .selector-btn.selected`);
+                return currentLang === 'fr' ? btn.dataset.valueFr : btn.dataset.valueAr;
+            };
+
+            const projectType = getSelected('projectType');
+            const hasLand = getSelected('hasLand');
+            const surface = getSelected('surface');
+            const budget = getSelected('budget');
+
+            let message = '';
+            if (currentLang === 'fr') {
+                message = `Bonjour Atelier Oriental,%0AJe souhaite discuter d'un projet architectural :%0A%0A• Nom : ${encodeURIComponent(name)}%0A• Ville / Quartier : ${encodeURIComponent(city)}%0A• Type de projet : ${encodeURIComponent(projectType)}%0A• Terrain acquis : ${encodeURIComponent(hasLand)}%0A• Surface estimée : ${encodeURIComponent(surface)}%0A• Budget indicatif : ${encodeURIComponent(budget)}%0A%0AMerci de me recontacter pour convenir d'un échange.`;
+            } else {
+                message = `السلام عليكم أتلـيـي أورونـتـال،%0Aأود مناقشة مشروع معماري :%0A%0A• الاسم : ${encodeURIComponent(name)}%0A• المدينة / الحي : ${encodeURIComponent(city)}%0A• نوع المشروع : ${encodeURIComponent(projectType)}%0A• القطعة الأرضية : ${encodeURIComponent(hasLand)}%0A• المساحة التقريبية : ${encodeURIComponent(surface)}%0A• الميزانية التقديرية : ${encodeURIComponent(budget)}%0A%0Aشكراً للتواصل معي لتحديد موعد.`;
+            }
+
+            window.open(`https://wa.me/212600000000?text=${message}`, '_blank');
+        });
+
+        // --- Effet navbar au scroll ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('bg-obsidian/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-obsidian/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // --- Menu mobile ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- Animations au défilement (IntersectionObserver) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Initialisation ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+        });
+    </script>
+</body>
+</html>
